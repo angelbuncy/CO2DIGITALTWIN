@@ -1,70 +1,70 @@
-# Getting Started with Create React App
+# CO₂ Digital Twin
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based urban CO₂ simulation platform that models real-time emission dispersion across a 3D city grid, with live intervention tracking and atmospheric physics controls.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Overview
 
-### `npm start`
+CO₂ Digital Twin lets you visualize, simulate, and test carbon capture interventions on a virtual city. It ingests emission source data, runs a Gaussian dispersion model across a spatial grid, and renders the results in an interactive 3D view alongside analytics and a heatmap overlay.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Features
 
-### `npm test`
+- **3D City Visualization** — Three.js-powered city grid with emission sources color-coded by rate
+- **Heatmap Overlay** — Spatial CO₂ concentration heatmap driven by the dispersion model
+- **Gaussian Dispersion Model** — Pasquill-Gifford stability classes (A–F) with configurable wind speed
+- **Intervention Panel** — Add carbon capture interventions and see their real-time effect on net emissions
+- **Live Analytics Dashboard** — Total emissions, total capture, and net emission stats updated live
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Architecture
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+CO2DIGITALTWIN/
+├── public/
+│   └── emission_sources_data.csv    # Emission source dataset
+└── src/
+    ├── App.js                        # Root component — tab routing, state, simulation controls
+    ├── components/
+    │   ├── CityVisualization3D.js    # Three.js 3D city renderer
+    │   ├── Dashboard.js              # Analytics panel
+    │   ├── HeatmapOverlay.js         # Concentration heatmap
+    │   └── InterventionPanel.js      # Add and manage capture interventions
+    └── models/
+        ├── EmissionModel.js          # Total emission rate calculation
+        ├── DispersionModel.js        # Gaussian plume dispersion grid
+        └── CaptureModel.js           # Carbon capture calculation
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Simulation Controls
 
-### `npm run eject`
+| Parameter | Description |
+|-----------|-------------|
+| **Wind Speed** | 0.1 – 20 m/s — affects plume spread |
+| **Atmospheric Stability** | Pasquill-Gifford classes A (very unstable) to F (stable) |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Quick Start
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm install
+npm start
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Open [http://localhost:3000](http://localhost:3000)
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Dependencies
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+react
+papaparse         # CSV parsing for emission source data
+three.js          # 3D city visualization
+```
